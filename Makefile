@@ -1,7 +1,13 @@
-.PHONY: setup lint format test check
+.PHONY: setup data notebook lint format test check
 
 setup:
 	uv sync --locked
+
+data:
+	uv run python -m fasilitas_umum
+
+notebook:
+	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/analisis_fasilitas_umum.ipynb
 
 lint:
 	uv run ruff check .
