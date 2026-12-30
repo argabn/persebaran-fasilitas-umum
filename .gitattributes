@@ -1,0 +1,2 @@
+# Data mentah harus sama persis di semua komputer, jadi akhir barisnya tidak boleh diubah git.
+data/raw/*.csv -text
