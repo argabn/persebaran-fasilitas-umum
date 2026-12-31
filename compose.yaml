@@ -1,0 +1,29 @@
+# Password di file ini hanya untuk database lokal. Port-nya tidak terbuka ke jaringan.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: fasilitas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lokal}
+      POSTGRES_DB: fasilitas
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - data_postgres:/var/lib/postgresql
+    healthcheck:
+      # Lewat TCP, karena server sementara saat inisialisasi hanya menerima socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fasilitas"]
+      interval: 2s
+      retries: 30
+
+  pipeline:
+    build: .
+    profiles: [pipeline]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://fasilitas:${POSTGRES_PASSWORD:-lokal}@db:5432/fasilitas
+
+volumes:
+  data_postgres:

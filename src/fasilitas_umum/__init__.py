@@ -9,6 +9,7 @@ from fasilitas_umum.planner import PriorityPlanner
 from fasilitas_umum.quality import DataQualityChecker
 from fasilitas_umum.stat_tests import HypothesisTest, StatisticalTester
 from fasilitas_umum.visualizer import FacilityVisualizer
+from fasilitas_umum.warehouse import WarehouseLoader
 
 __all__ = [
     "CleanDatasets",
@@ -24,4 +25,5 @@ __all__ = [
     "PriorityPlanner",
     "RawDatasets",
     "StatisticalTester",
+    "WarehouseLoader",
 ]

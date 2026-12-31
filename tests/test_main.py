@@ -11,6 +11,7 @@ RAW_DIR = Path(__file__).parents[1] / "data" / "raw"
 def test_one_command_creates_every_output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     shutil.copytree(RAW_DIR, tmp_path / "data" / "raw")
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
 
     main()
 

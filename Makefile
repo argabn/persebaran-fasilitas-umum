@@ -1,4 +1,4 @@
-.PHONY: setup data notebook lint format test check
+.PHONY: setup data notebook warehouse stop lint format test check
 
 setup:
 	uv sync --locked
@@ -8,6 +8,13 @@ data:
 
 notebook:
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/analisis_fasilitas_umum.ipynb
+
+warehouse:
+	docker compose up -d --wait db
+	docker compose run --rm --build pipeline
+
+stop:
+	docker compose down
 
 lint:
 	uv run ruff check .
