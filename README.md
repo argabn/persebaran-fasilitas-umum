@@ -18,38 +18,63 @@ Dibuat dengan Python, pandas, PostgreSQL, Docker, dan GitHub Actions.
 
 Temuan, rekomendasi, dan keterbatasan lengkapnya ada di [docs/ringkasan-hasil.md](docs/ringkasan-hasil.md).
 
-Laporan: [PDF](reports/laporan-persebaran-fasilitas-umum.pdf) atau [Word](reports/laporan-persebaran-fasilitas-umum.docx). Presentasi: [PDF](reports/presentasi-persebaran-fasilitas-umum.pdf) atau [PowerPoint](reports/presentasi-persebaran-fasilitas-umum.pptx).
+## Melihat hasil
+
+Semua hasil di bawah bisa dibuka tanpa memasang apa pun.
+
+| Yang dicari | File |
+| --- | --- |
+| Analisis lengkap beserta kode, tabel, dan grafik | [Notebook](notebooks/analisis_fasilitas_umum.ipynb), sudah dijalankan |
+| Laporan 18 halaman | [PDF](reports/laporan-persebaran-fasilitas-umum.pdf) atau [Word](reports/laporan-persebaran-fasilitas-umum.docx) |
+| Presentasi 15 slide | [PDF](reports/presentasi-persebaran-fasilitas-umum.pdf) atau [PowerPoint](reports/presentasi-persebaran-fasilitas-umum.pptx) |
+| Tabel dan grafik | [reports/tables](reports/tables) dan [reports/figures](reports/figures) |
 
 ## Menjalankan project
 
-Butuh [uv](https://docs.astral.sh/uv/) dan `make`. Versi semua library dikunci di `uv.lock`.
+### 1. Siapkan alat
+
+Pasang [uv](https://docs.astral.sh/uv/getting-started/installation/). Python 3.11 dan semua library akan dipasang oleh uv
+dengan versi yang dikunci di `uv.lock`. `make` biasanya sudah ada di macOS dan Linux. Di Windows, pakai kolom
+"Tanpa make" pada tabel langkah 3.
+
+### 2. Ambil project
 
 ```bash
-make setup
+git clone https://github.com/argabn/persebaran-fasilitas-umum.git
+cd persebaran-fasilitas-umum
 ```
 
-```bash
-make data
-```
+Kalau memakai file zip, ekstrak dulu, lalu buka terminal di folder `persebaran-fasilitas-umum`.
+
+### 3. Jalankan
+
+Mulai dari `make setup`. Perintah lainnya bisa dipakai sesuai kebutuhan.
+
+| Perintah | Tanpa make | Kegunaan |
+| --- | --- | --- |
+| `make setup` | `uv sync --locked` | Memasang library di `.venv` |
+| `make data` | `uv run python -m fasilitas_umum` | Mengolah CSV mentah, lalu menyimpan data bersih, tabel, dan grafik |
+| `make notebook` | `uv run jupyter nbconvert --to notebook --execute --inplace notebooks/analisis_fasilitas_umum.ipynb` | Menjalankan ulang notebook dari awal |
+| `make check` | `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest` | Memeriksa gaya kode, tipe data, dan menjalankan tes |
+
+Untuk membuka notebook dan mencoba kodenya sendiri:
 
 ```bash
-make notebook
+uv run jupyter lab notebooks/analisis_fasilitas_umum.ipynb
 ```
 
-```bash
-make check
-```
+### 4. Muat ke PostgreSQL (opsional)
+
+Langkah ini hanya butuh [Docker](https://docs.docker.com/get-started/get-docker/) yang sedang berjalan, tanpa `make setup`.
 
 ```bash
 make warehouse
 ```
 
-`make setup` memasang library di `.venv`. `make data` mengolah CSV mentah, lalu menyimpan
-hasilnya di `data/processed`, tabel hasil di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
-
-`make warehouse` menjalankan pipeline di Docker dan memuat hasilnya ke PostgreSQL. Perintah ini hanya butuh Docker,
-tanpa `make setup`. Hentikan database dengan `make stop`. Tes database dilewati kalau `TEST_DATABASE_URL` kosong.
-Penjelasannya ada di [docs/pipeline-dan-database.md](docs/pipeline-dan-database.md).
+Tanpa make, jalankan `docker compose up -d --wait db`, lalu `docker compose run --rm --build pipeline`.
+Hentikan database dengan `make stop` atau `docker compose down`. Cara melihat isinya ada di
+[docs/pipeline-dan-database.md](docs/pipeline-dan-database.md). Tes database di `make check` dilewati kalau
+`TEST_DATABASE_URL` kosong.
 
 ## Struktur folder
 
