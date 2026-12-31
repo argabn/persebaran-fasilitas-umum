@@ -15,7 +15,7 @@ def visualizer(real_clean: CleanDatasets) -> FacilityVisualizer:
 def test_all_charts_are_saved_as_png(visualizer: FacilityVisualizer, tmp_path: Path) -> None:
     paths = visualizer.save_all(tmp_path / "figures")
 
-    assert len(paths) == 7
+    assert len(paths) == 8
     assert all(path.read_bytes().startswith(b"\x89PNG") for path in paths)
 
 

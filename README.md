@@ -2,7 +2,20 @@
 
 Studi kasus data engineering tentang persebaran fasilitas umum menurut wilayah administratif.
 
-> Status: tahap 4 dari 6, analisis statistik. Rekomendasi belum dikerjakan.
+> Status: program dan analisis selesai (tahap 5 dari 6). Laporan Word dan slide belum dibuat.
+
+## Hasil
+
+- Hanya 525 dari 900 fasilitas (58%) yang aktif.
+- Fasilitas tidak dibagi menurut jumlah penduduk. Rata-rata ada 13 fasilitas aktif per kelurahan, dan
+  jumlahnya tidak terbukti bertambah di kelurahan yang penduduknya lebih banyak.
+- 21 dari 40 kelurahan, tempat tinggal 69% penduduk, berada di bawah rasio seluruh wilayah.
+- Kekurangannya 121 fasilitas aktif. Sebanyak 108 bisa ditutup dengan menyelesaikan renovasi dan membuka
+  kembali yang tutup, jadi hanya 13 yang perlu dibangun baru.
+
+![Kekurangan fasilitas di sepuluh kelurahan prioritas](reports/figures/08_prioritas_kelurahan.png)
+
+Temuan, rekomendasi, dan keterbatasan lengkapnya ada di [docs/ringkasan-hasil.md](docs/ringkasan-hasil.md).
 
 ## Menjalankan project
 
@@ -25,7 +38,7 @@ make check
 ```
 
 `make setup` memasang library di `.venv`. `make data` mengolah CSV mentah, lalu menyimpan
-hasilnya di `data/processed`, tabel hasil uji di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
+hasilnya di `data/processed`, tabel hasil di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
 
 ## Struktur folder
 
@@ -38,7 +51,22 @@ hasilnya di `data/processed`, tabel hasil uji di `reports/tables`, dan grafiknya
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
 | `reports/tables` | Tabel hasil analisis |
-| `docs` | Catatan belajar tiap tahap |
+| `docs` | Ringkasan hasil dan catatan belajar tiap tahap |
+
+## Alur program
+
+```mermaid
+flowchart LR
+    CSV[(CSV mentah)] --> DataLoader --> DataCleaner --> DataQualityChecker --> DataIntegrator
+    DataIntegrator --> FacilityAnalyzer
+    FacilityAnalyzer --> StatisticalTester
+    FacilityAnalyzer --> PriorityPlanner
+    FacilityAnalyzer --> FacilityVisualizer
+    PriorityPlanner --> FacilityVisualizer
+```
+
+`DataPipeline` menjalankan bagian dari `DataLoader` sampai `DataIntegrator`. Kalau target kualitas data tidak
+terpenuhi, `DataQualityChecker` menghentikan program sebelum data digabung.
 
 ## Data
 
