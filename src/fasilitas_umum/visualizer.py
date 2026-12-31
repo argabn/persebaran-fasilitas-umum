@@ -8,8 +8,10 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 from fasilitas_umum.analyzer import ACTIVE, PER_RESIDENTS, FacilityAnalyzer
+from fasilitas_umum.planner import PriorityPlanner
 
 BLUE = "#257de0"
+LIGHT_BLUE = "#b6d5f8"
 DARK_BLUE = "#1757ac"
 GRAY = "#c2c2c2"
 STATUS_COLORS = {ACTIVE: BLUE, "RENOVASI": "#8c8c8c", "TUTUP": "#d4d4d4"}
@@ -47,6 +49,7 @@ class FacilityVisualizer:
             "05_kapasitas_per_jenis": self.capacity_boxplot,
             "06_peta_fasilitas": self.facility_map,
             "07_kurva_lorenz": self.lorenz_curve,
+            "08_prioritas_kelurahan": self.priority_steps,
         }
         folder.mkdir(parents=True, exist_ok=True)
         paths = []
@@ -169,7 +172,7 @@ class FacilityVisualizer:
             orientation="horizontal",
             widths=0.5,
             patch_artist=True,
-            boxprops={"facecolor": "#b6d5f8", "edgecolor": DARK_BLUE},
+            boxprops={"facecolor": LIGHT_BLUE, "edgecolor": DARK_BLUE},
             medianprops={"color": DARK_BLUE, "linewidth": 2},
             whiskerprops={"color": DARK_BLUE},
             capprops={"color": DARK_BLUE},
@@ -221,7 +224,9 @@ class FacilityVisualizer:
         population, facilities = curve["bagian_penduduk"], curve["bagian_fasilitas"]
         gini = f"{self._analyzer.gini():.2f}".replace(".", ",")
         figure, ax = self._canvas(6.5, 6, f"Ketimpangan fasilitas aktif, indeks Gini {gini}")
-        ax.fill_between(population, facilities, population, color="#b6d5f8", alpha=0.5, linewidth=0)
+        ax.fill_between(
+            population, facilities, population, color=LIGHT_BLUE, alpha=0.5, linewidth=0
+        )
         ax.plot([0, 100], [0, 100], color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
         ax.plot(population, facilities, color=BLUE, linewidth=2)
         ax.text(48, 54, "Merata sempurna", ha="right", color=MUTED, fontsize=9)
@@ -234,6 +239,37 @@ class FacilityVisualizer:
         )
         ax.set_aspect("equal")
         self._keep_grid(ax, "both")
+        return figure
+
+    def priority_steps(self) -> Figure:
+        """Batang bertumpuk: cara menutup kekurangan di kelurahan prioritas."""
+        plan = PriorityPlanner(self._analyzer).priorities().head(self._highlight).iloc[::-1]
+        names = plan["nama_kelurahan"].str.title()
+        figure, ax = self._canvas(8, 5, "Fasilitas aktif yang kurang dan cara menutupnya")
+        left = plan["kekurangan"] * 0
+        for step, color, ink, label in (
+            ("selesaikan_renovasi", LIGHT_BLUE, INK, "Selesaikan renovasi"),
+            ("buka_kembali", BLUE, "white", "Buka kembali"),
+            ("bangun_baru", DARK_BLUE, "white", "Bangun baru"),
+        ):
+            bars = ax.barh(
+                names,
+                plan[step],
+                left=left,
+                height=0.6,
+                color=color,
+                edgecolor="white",
+                linewidth=1.5,
+                label=label,
+            )
+            labels = [str(value) if value else "" for value in plan[step]]
+            ax.bar_label(bars, labels, label_type="center", color=ink, fontsize=9)
+            left = left + plan[step]
+        for row, total in enumerate(plan["kekurangan"]):
+            ax.text(total + 0.2, row, str(total), va="center", color=INK, fontsize=9)
+        ax.set(xlabel="Tambahan fasilitas aktif untuk mencapai rasio seluruh wilayah")
+        ax.legend(ncols=3, loc="lower left", bbox_to_anchor=(0, 1), frameon=False, fontsize=9)
+        self._keep_grid(ax, "x")
         return figure
 
     @staticmethod

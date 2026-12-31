@@ -5,6 +5,7 @@ from fasilitas_umum.cleaner import CleanDatasets, DataCleaner
 from fasilitas_umum.integrator import DataIntegrator, IntegratedDatasets
 from fasilitas_umum.loader import DataLoader, RawDatasets
 from fasilitas_umum.pipeline import DataPipeline
+from fasilitas_umum.planner import PriorityPlanner
 from fasilitas_umum.quality import DataQualityChecker
 from fasilitas_umum.stat_tests import HypothesisTest, StatisticalTester
 from fasilitas_umum.visualizer import FacilityVisualizer
@@ -20,6 +21,7 @@ __all__ = [
     "FacilityVisualizer",
     "HypothesisTest",
     "IntegratedDatasets",
+    "PriorityPlanner",
     "RawDatasets",
     "StatisticalTester",
 ]
