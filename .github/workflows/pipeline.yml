@@ -1,0 +1,26 @@
+name: Pipeline
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Setiap Senin pukul 06.17 WIB.
+    - cron: "17 23 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: make warehouse
+      - name: Jalankan sekali lagi, jumlah baris harus tetap
+        run: make warehouse
+      - name: Periksa isi database
+        run: |
+          jumlah=$(docker compose exec -T db psql -U fasilitas -Atc "SELECT count(*) FROM fakta_fasilitas")
+          echo "Fasilitas di database: $jumlah"
+          test "$jumlah" = 900
