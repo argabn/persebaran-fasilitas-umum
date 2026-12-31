@@ -48,3 +48,8 @@ convention = "google"
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# Seaborn tidak menyertakan informasi tipe.
+module = "seaborn.*"
+ignore_missing_imports = true
