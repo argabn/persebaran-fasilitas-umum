@@ -41,7 +41,7 @@ hilang. Delapan dari sepuluh kelurahan terendah tetap sama, jadi gambaran besarn
 rasio sendiri. Angka di tabel dan di grafik jadi selalu sama. Cara ini disebut komposisi: satu kelas memakai
 objek dari kelas lain.
 
-**Marun untuk pokok grafik, merah muda untuk pembanding.** Warna dipakai untuk menunjukkan apa yang harus
+**Biru untuk pokok grafik, abu-abu untuk pembanding.** Warna dipakai untuk menunjukkan apa yang harus
 dilihat dulu, bukan sebagai hiasan.
 
 ## Istilah
