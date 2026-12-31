@@ -18,6 +18,8 @@ Dibuat dengan Python, pandas, PostgreSQL, Docker, dan GitHub Actions.
 
 Temuan, rekomendasi, dan keterbatasan lengkapnya ada di [docs/ringkasan-hasil.md](docs/ringkasan-hasil.md).
 
+Laporan: [PDF](reports/laporan.pdf) atau [Word](reports/laporan.docx). Presentasi: [PDF](reports/presentasi.pdf) atau [PowerPoint](reports/presentasi.pptx).
+
 ## Menjalankan project
 
 Butuh [uv](https://docs.astral.sh/uv/) dan `make`. Versi semua library dikunci di `uv.lock`.
@@ -60,6 +62,7 @@ Penjelasannya ada di [docs/pipeline-dan-database.md](docs/pipeline-dan-database.
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
 | `reports/tables` | Tabel hasil analisis |
+| `reports/laporan.*`, `reports/presentasi.*` | Laporan 14 halaman dan presentasi 12 slide |
 | `docs` | Ringkasan hasil, penjelasan pipeline, dan catatan belajar tiap tahap |
 
 ## Alur program
