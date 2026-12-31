@@ -2,7 +2,7 @@
 
 Studi kasus data engineering tentang persebaran fasilitas umum menurut wilayah administratif.
 
-> Status: tahap 3 dari 6, eksplorasi dan visualisasi. Analisis statistik dan rekomendasi belum dikerjakan.
+> Status: tahap 4 dari 6, analisis statistik. Rekomendasi belum dikerjakan.
 
 ## Menjalankan project
 
@@ -25,7 +25,7 @@ make check
 ```
 
 `make setup` memasang library di `.venv`. `make data` mengolah CSV mentah, lalu menyimpan
-hasilnya di `data/processed` dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
+hasilnya di `data/processed`, tabel hasil uji di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
 
 ## Struktur folder
 
@@ -37,6 +37,7 @@ hasilnya di `data/processed` dan grafiknya di `reports/figures`. `make notebook`
 | `tests` | Tes otomatis |
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
+| `reports/tables` | Tabel hasil analisis |
 | `docs` | Catatan belajar tiap tahap |
 
 ## Data
