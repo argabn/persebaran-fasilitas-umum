@@ -2,7 +2,81 @@
 
 Studi kasus data engineering tentang persebaran fasilitas umum menurut wilayah administratif.
 
-> Status: persiapan. Ruang lingkup, sumber data, dan rancangan teknis belum ditetapkan.
+> Status: program dan analisis selesai (tahap 5 dari 6). Laporan Word dan slide belum dibuat.
+
+## Hasil
+
+- Hanya 525 dari 900 fasilitas (58%) yang aktif.
+- Fasilitas tidak dibagi menurut jumlah penduduk. Rata-rata ada 13 fasilitas aktif per kelurahan, dan
+  jumlahnya tidak terbukti bertambah di kelurahan yang penduduknya lebih banyak.
+- 21 dari 40 kelurahan, tempat tinggal 69% penduduk, berada di bawah rasio seluruh wilayah.
+- Kekurangannya 121 fasilitas aktif. Sebanyak 108 bisa ditutup dengan menyelesaikan renovasi dan membuka
+  kembali yang tutup, jadi hanya 13 yang perlu dibangun baru.
+
+![Kekurangan fasilitas di sepuluh kelurahan prioritas](reports/figures/08_prioritas_kelurahan.png)
+
+Temuan, rekomendasi, dan keterbatasan lengkapnya ada di [docs/ringkasan-hasil.md](docs/ringkasan-hasil.md).
+
+## Menjalankan project
+
+Butuh [uv](https://docs.astral.sh/uv/) dan `make`. Versi semua library dikunci di `uv.lock`.
+
+```bash
+make setup
+```
+
+```bash
+make data
+```
+
+```bash
+make notebook
+```
+
+```bash
+make check
+```
+
+`make setup` memasang library di `.venv`. `make data` mengolah CSV mentah, lalu menyimpan
+hasilnya di `data/processed`, tabel hasil di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
+
+## Struktur folder
+
+| Folder | Isi |
+| --- | --- |
+| `data/raw` | CSV asli, tidak pernah diubah |
+| `data/processed` | Hasil olahan, bisa dibuat ulang |
+| `src/fasilitas_umum` | Kelas Python yang dipakai notebook |
+| `tests` | Tes otomatis |
+| `notebooks` | Notebook analisis |
+| `reports/figures` | Grafik untuk laporan dan slide |
+| `reports/tables` | Tabel hasil analisis |
+| `docs` | Ringkasan hasil dan catatan belajar tiap tahap |
+
+## Alur program
+
+```mermaid
+flowchart LR
+    CSV[(CSV mentah)] --> DataLoader --> DataCleaner --> DataQualityChecker --> DataIntegrator
+    DataIntegrator --> FacilityAnalyzer
+    FacilityAnalyzer --> StatisticalTester
+    FacilityAnalyzer --> PriorityPlanner
+    FacilityAnalyzer --> FacilityVisualizer
+    PriorityPlanner --> FacilityVisualizer
+```
+
+`DataPipeline` menjalankan bagian dari `DataLoader` sampai `DataIntegrator`. Kalau target kualitas data tidak
+terpenuhi, `DataQualityChecker` menghentikan program sebelum data digabung.
+
+## Data
+
+Data bersifat sintetis untuk latihan. Kode wilayah dan koordinatnya bukan referensi resmi.
+
+| File | Baris | Isi |
+| --- | --- | --- |
+| `master_wilayah_kelurahan.csv` | 44 | Kelurahan dan kecamatan |
+| `data_kependudukan.csv` | 40 | Jumlah penduduk dan luas wilayah |
+| `data_lokasi_fasilitas_umum.csv` | 918 | Lokasi, jenis, status, dan kapasitas fasilitas |
 
 ## Alur branch
 

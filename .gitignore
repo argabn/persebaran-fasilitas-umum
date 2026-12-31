@@ -4,3 +4,17 @@
 !.env.example
 .idea/
 .vscode/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Hasil olahan, bisa dibuat ulang dari data/raw
+data/processed/*
+!data/processed/.gitkeep

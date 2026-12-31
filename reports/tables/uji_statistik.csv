@@ -1,0 +1,6 @@
+pertanyaan,metode,hipotesis_nol,syarat,statistik,p_value,ukuran_efek,efek,signifikan
+Apakah fasilitas aktif bertambah seiring jumlah penduduk?,Korelasi Spearman,Tidak ada hubungan antara keduanya,Data bisa diurutkan dan saling bebas (40 kelurahan),0.0989305,0.543623,rho,0.0989305,False
+Apakah fasilitas aktif dibagi sebanding dengan jumlah penduduk?,Chi-square kecocokan,Bagian fasilitas tiap kelurahan sama dengan bagian penduduknya,"Maksimal 20% nilai harapan di bawah 5 (terpenuhi, 8%)",229.543,7.85268e-29,Cohen's w,0.661229,True
+Apakah fasilitas aktif dibagi sama rata per kelurahan?,Chi-square kecocokan,Setiap kelurahan punya peluang yang sama untuk mendapat fasilitas,"Maksimal 20% nilai harapan di bawah 5 (terpenuhi, 0%)",45.7429,0.212438,Cohen's w,0.295177,False
+Apakah status berkaitan dengan jenis fasilitas?,Chi-square independensi,Status tidak bergantung pada jenis,"Maksimal 20% nilai harapan di bawah 5 (terpenuhi, 0%)",12.9862,0.527612,Cramér's V,0.0849385,False
+Apakah kapasitas berbeda antar jenis fasilitas?,Kruskal-Wallis,Kapasitas semua jenis berasal dari sebaran yang sama,Minimal 5 data per kelompok (paling sedikit 98),11.4106,0.121686,epsilon kuadrat,0.0128642,False
