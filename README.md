@@ -62,7 +62,7 @@ Penjelasannya ada di [docs/pipeline-dan-database.md](docs/pipeline-dan-database.
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
 | `reports/tables` | Tabel hasil analisis |
-| `reports/laporan.*`, `reports/presentasi.*` | Laporan 14 halaman dan presentasi 12 slide |
+| `reports/laporan.*`, `reports/presentasi.*` | Laporan 16 halaman dan presentasi 15 slide |
 | `docs` | Ringkasan hasil, penjelasan pipeline, dan catatan belajar tiap tahap |
 
 ## Alur program
