@@ -1,8 +1,9 @@
 # Analisis Persebaran Fasilitas Umum Berdasarkan Wilayah Administratif
 
-Studi kasus data engineering tentang persebaran fasilitas umum menurut wilayah administratif.
+Pipeline yang membersihkan data fasilitas umum, memeriksa kualitasnya, memuatnya ke PostgreSQL, lalu
+menghasilkan analisis dan daftar kelurahan prioritas.
 
-> Status: program dan analisis selesai (tahap 5 dari 6). Laporan Word dan slide belum dibuat.
+Dibuat dengan Python, pandas, PostgreSQL, Docker, dan GitHub Actions.
 
 ## Hasil
 
@@ -37,8 +38,16 @@ make notebook
 make check
 ```
 
+```bash
+make warehouse
+```
+
 `make setup` memasang library di `.venv`. `make data` mengolah CSV mentah, lalu menyimpan
 hasilnya di `data/processed`, tabel hasil di `reports/tables`, dan grafiknya di `reports/figures`. `make notebook` menjalankan ulang notebook dari awal. `make check` memeriksa gaya kode, tipe data, dan menjalankan tes.
+
+`make warehouse` menjalankan pipeline di Docker dan memuat hasilnya ke PostgreSQL. Perintah ini hanya butuh Docker,
+tanpa `make setup`. Hentikan database dengan `make stop`. Tes database dilewati kalau `TEST_DATABASE_URL` kosong.
+Penjelasannya ada di [docs/pipeline-dan-database.md](docs/pipeline-dan-database.md).
 
 ## Struktur folder
 
@@ -46,18 +55,19 @@ hasilnya di `data/processed`, tabel hasil di `reports/tables`, dan grafiknya di 
 | --- | --- |
 | `data/raw` | CSV asli, tidak pernah diubah |
 | `data/processed` | Hasil olahan, bisa dibuat ulang |
-| `src/fasilitas_umum` | Kelas Python yang dipakai notebook |
+| `src/fasilitas_umum` | Kelas Python untuk pipeline dan notebook, serta rancangan tabel di `sql/` |
 | `tests` | Tes otomatis |
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
 | `reports/tables` | Tabel hasil analisis |
-| `docs` | Ringkasan hasil dan catatan belajar tiap tahap |
+| `docs` | Ringkasan hasil, penjelasan pipeline, dan catatan belajar tiap tahap |
 
 ## Alur program
 
 ```mermaid
 flowchart LR
     CSV[(CSV mentah)] --> DataLoader --> DataCleaner --> DataQualityChecker --> DataIntegrator
+    DataIntegrator --> WarehouseLoader --> DB[(PostgreSQL)]
     DataIntegrator --> FacilityAnalyzer
     FacilityAnalyzer --> StatisticalTester
     FacilityAnalyzer --> PriorityPlanner
