@@ -18,7 +18,7 @@ Dibuat dengan Python, pandas, PostgreSQL, Docker, dan GitHub Actions.
 
 Temuan, rekomendasi, dan keterbatasan lengkapnya ada di [docs/ringkasan-hasil.md](docs/ringkasan-hasil.md).
 
-Laporan: [PDF](reports/laporan.pdf) atau [Word](reports/laporan.docx). Presentasi: [PDF](reports/presentasi.pdf) atau [PowerPoint](reports/presentasi.pptx).
+Laporan: [PDF](reports/laporan-persebaran-fasilitas-umum.pdf) atau [Word](reports/laporan-persebaran-fasilitas-umum.docx). Presentasi: [PDF](reports/presentasi-persebaran-fasilitas-umum.pdf) atau [PowerPoint](reports/presentasi-persebaran-fasilitas-umum.pptx).
 
 ## Menjalankan project
 
@@ -62,7 +62,7 @@ Penjelasannya ada di [docs/pipeline-dan-database.md](docs/pipeline-dan-database.
 | `notebooks` | Notebook analisis |
 | `reports/figures` | Grafik untuk laporan dan slide |
 | `reports/tables` | Tabel hasil analisis |
-| `reports/laporan.*`, `reports/presentasi.*` | Laporan 17 halaman dan presentasi 15 slide |
+| `reports/laporan-persebaran-fasilitas-umum.*`, `reports/presentasi-persebaran-fasilitas-umum.*` | Laporan 18 halaman dan presentasi 15 slide |
 | `docs` | Ringkasan hasil, penjelasan pipeline, dan catatan belajar tiap tahap |
 
 ## Alur program
