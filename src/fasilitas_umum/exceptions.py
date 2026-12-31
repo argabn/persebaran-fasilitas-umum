@@ -11,3 +11,11 @@ class DatasetNotFoundError(DatasetError):
 
 class SchemaMismatchError(DatasetError):
     """Kolom atau tipe data tidak sesuai dengan skema."""
+
+
+class IntegrationError(DatasetError):
+    """Dataset tidak bisa digabung tanpa kehilangan atau menggandakan baris."""
+
+
+class DataQualityError(DatasetError):
+    """Data hasil olahan tidak memenuhi target kualitas."""
