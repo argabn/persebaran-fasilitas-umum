@@ -50,6 +50,6 @@ strict = true
 files = ["src", "tests"]
 
 [[tool.mypy.overrides]]
-# Seaborn tidak menyertakan informasi tipe.
-module = "seaborn.*"
+# Kedua library ini tidak menyertakan informasi tipe.
+module = ["scipy.*", "seaborn.*"]
 ignore_missing_imports = true

@@ -46,6 +46,7 @@ class FacilityVisualizer:
             "04_penduduk_dan_fasilitas": self.population_scatter,
             "05_kapasitas_per_jenis": self.capacity_boxplot,
             "06_peta_fasilitas": self.facility_map,
+            "07_kurva_lorenz": self.lorenz_curve,
         }
         folder.mkdir(parents=True, exist_ok=True)
         paths = []
@@ -211,6 +212,27 @@ class FacilityVisualizer:
         ax.set_aspect("equal")
         ax.set(xlabel="Longitude", ylabel="Latitude")
         ax.legend(ncols=2, loc="lower left", bbox_to_anchor=(0, 1), frameon=False, fontsize=9)
+        self._keep_grid(ax, "both")
+        return figure
+
+    def lorenz_curve(self) -> Figure:
+        """Kurva Lorenz: seberapa jauh pembagian fasilitas dari kondisi merata."""
+        curve = self._analyzer.lorenz_curve() * 100
+        population, facilities = curve["bagian_penduduk"], curve["bagian_fasilitas"]
+        gini = f"{self._analyzer.gini():.2f}".replace(".", ",")
+        figure, ax = self._canvas(6.5, 6, f"Ketimpangan fasilitas aktif, indeks Gini {gini}")
+        ax.fill_between(population, facilities, population, color="#b6d5f8", alpha=0.5, linewidth=0)
+        ax.plot([0, 100], [0, 100], color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+        ax.plot(population, facilities, color=BLUE, linewidth=2)
+        ax.text(48, 54, "Merata sempurna", ha="right", color=MUTED, fontsize=9)
+        ax.text(62, 36, "Kondisi sekarang", color=INK, fontsize=9)
+        ax.set(
+            xlim=(0, 100),
+            ylim=(0, 100),
+            xlabel="Persen penduduk, dari kelurahan dengan rasio terendah",
+            ylabel="Persen fasilitas aktif",
+        )
+        ax.set_aspect("equal")
         self._keep_grid(ax, "both")
         return figure
 

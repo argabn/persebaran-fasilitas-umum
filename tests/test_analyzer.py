@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pandas as pd
 import pytest
 
@@ -58,6 +60,23 @@ def test_district_ratio_uses_totals_not_average_of_ratios(data: IntegratedDatase
 
     # Rata-rata rasio kelurahannya 6,1. Total 3 fasilitas untuk 10.000 penduduk adalah 3.
     assert districts.loc["GUBENG", "aktif_per_10rb"] == pytest.approx(3)
+
+
+def test_gini_is_zero_when_facilities_follow_population(data: IntegratedDatasets) -> None:
+    fair = replace(data, villages=data.villages.assign(jumlah_penduduk=[2_000.0, 1_000.0, 1.0]))
+    # Kelurahan ketiga tidak punya fasilitas, jadi dikeluarkan dari contoh ini.
+    fair = replace(fair, villages=fair.villages.iloc[:2])
+
+    assert FacilityAnalyzer(fair).gini() == pytest.approx(0)
+
+
+def test_lorenz_curve_starts_at_zero_and_ends_at_one(data: IntegratedDatasets) -> None:
+    curve = FacilityAnalyzer(data).lorenz_curve()
+
+    assert curve.iloc[0].tolist() == [0, 0]
+    assert curve.iloc[-1].tolist() == pytest.approx([1, 1])
+    # Sepertiga penduduk tinggal di Wonorejo, yang tidak punya fasilitas aktif.
+    assert curve.iloc[1].tolist() == pytest.approx([1 / 3, 0])
 
 
 def test_repeated_names_are_counted_once_without_changing_the_original(
